@@ -175,13 +175,19 @@
     color:inherit;
     overflow:hidden;
     isolation:isolate;
-    transform: translateY(0) scale(1);
-    transition: transform var(--dur) cubic-bezier(.2,.8,.2,1), box-shadow var(--dur);
+    filter: brightness(1);
+    transition: filter var(--dur) ease;
   }
-  .tile:hover, .tile:focus-visible{
-    transform: translateY(-3px) scale(1.003);
-    box-shadow: 0 18px 34px -18px rgba(0,0,0,.55);
+  .tile::before{
+    content:"";
+    position:absolute; left:0; bottom:0; height:2px; width:100%;
+    background:currentColor;
+    transform:scaleX(0); transform-origin:left;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    opacity:.85;
   }
+  .tile:hover, .tile:focus-visible{filter:brightness(1.08);}
+  .tile:hover::before, .tile:focus-visible::before{transform:scaleX(1);}
   .tile:focus-visible{outline:2px solid var(--cream); outline-offset:3px;}
   .tile-go{
     font-family:var(--mono);
@@ -225,9 +231,9 @@
 
   .tile--b .about-lines{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
   .about-chip{
-    font-family:var(--mono); font-size:.72rem; background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:6px 12px;
-    width:fit-content; backdrop-filter: blur(2px);
+    font-family:var(--mono); font-size:.72rem; background:rgba(255,255,255,.08);
+    border-left:2px solid rgba(255,255,255,.55); padding:6px 12px;
+    width:fit-content;
   }
   .tile--b .about-lead{font-size:clamp(1.1rem,2vw,1.5rem); font-weight:600; line-height:1.3; margin-top:14px; max-width:34ch;}
 
@@ -251,7 +257,7 @@
   .pill{
     display:flex; align-items:baseline; gap:6px;
     background:var(--void); color:var(--cream);
-    border-radius:20px; padding:8px 14px;
+    border-top:2px solid var(--hero-red); padding:9px 13px 7px;
   }
   .pill b{font-family:var(--mono); font-size:.95rem; font-weight:700;}
   .pill span{font-size:.68rem; color:var(--ink-faint); font-family:var(--mono);}
@@ -299,12 +305,15 @@
 
   /* --- About --- */
   .lede{font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.7; max-width:62ch; color:var(--ink-soft);}
-  .strengths{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-top:40px; border:1px solid var(--line);}
-  @media (max-width:700px){.strengths{grid-template-columns:1fr;}}
-  .strength{background:var(--cream); padding:26px 22px;}
-  .strength .tile-icon{width:26px;height:26px; color:var(--red); margin-bottom:16px;}
+  .strengths{margin-top:40px; border-top:1px solid var(--line-strong);}
+  .strength{
+    display:grid; grid-template-columns:64px 1fr; gap:20px;
+    padding:24px 0; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:560px){.strength{grid-template-columns:40px 1fr; gap:12px;}}
+  .strength .num{font-family:var(--mono); font-size:1.6rem; font-weight:600; color:var(--red); line-height:1;}
   .strength h3{font-size:1.02rem; font-weight:700; margin-bottom:8px;}
-  .strength p{font-size:.92rem; color:var(--ink-soft); line-height:1.6;}
+  .strength p{font-size:.92rem; color:var(--ink-soft); line-height:1.6; max-width:56ch;}
 
   /* --- Experience table --- */
   .ledger{width:100%; border-collapse:collapse; font-size:.92rem;}
@@ -317,14 +326,14 @@
   .ledger tr:hover td{background: rgba(126,32,21,.04);}
   .ledger .period{font-family:var(--mono); white-space:nowrap; font-size:.85rem;}
   .ledger .tag{
-    font-family:var(--mono); font-size:.66rem; letter-spacing:.04em; padding:3px 8px; border:1px solid var(--line-strong); border-radius:20px; white-space:nowrap;
+    font-family:var(--mono); font-size:.66rem; letter-spacing:.04em; padding:3px 8px; border:1px solid var(--line-strong); white-space:nowrap;
   }
 
   /* --- Projects --- */
   .proj-nav{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:36px;}
   .proj-nav a{
-    font-family:var(--mono); font-size:.72rem; padding:8px 12px; border:1px solid var(--line-strong);
-    text-decoration:none; color:var(--ink-soft); border-radius:20px;
+    font-family:var(--mono); font-size:.72rem; padding:8px 12px; border:1px solid var(--line-strong); border-bottom-width:2px;
+    text-decoration:none; color:var(--ink-soft);
   }
   .proj-nav a:hover{border-color:var(--red); color:var(--red);}
   .project{padding: 34px 0; border-top:1px solid var(--line);}
@@ -343,7 +352,7 @@
   .stat-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
   .stat-chip{
     font-family:var(--mono); font-size:.78rem; font-weight:600; color:var(--red);
-    border:1px solid var(--red); border-radius:20px; padding:5px 12px;
+    border:1px solid var(--red); padding:5px 12px;
   }
   .tool-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:20px;}
   .tool-tag{font-family:var(--mono); font-size:.68rem; color:var(--ink-faint); background:var(--cream-soft); border:1px solid var(--line); padding:4px 9px; border-radius:3px;}
@@ -453,21 +462,21 @@
     </div>
     <p class="lede reveal">이커머스 단독 운영, SNS 브랜드 마케팅, 강의 기획까지 — 신입이지만 실무를 먼저 경험하고 온 마케터입니다. 시행착오를 구조적으로 분석해 전략을 바꾸고, 숫자로 결과를 증명해왔습니다.</p>
 
-    <div class="strengths">
-      <div class="strength reveal">
-        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></div>
-        <h3>이커머스 풀사이클 운영</h3>
-        <p>소싱부터 광고·CS까지 전 과정 단독 수행, 월 매출 8,000만원 달성</p>
+    <div class="strengths reveal">
+      <div class="strength">
+        <div class="num">01</div>
+        <div><h3>이커머스 풀사이클 운영</h3>
+        <p>소싱부터 광고·CS까지 전 과정 단독 수행, 월 매출 8,000만원 달성</p></div>
       </div>
-      <div class="strength reveal">
-        <div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M8 15l-2 4v-4"/></svg></div>
-        <h3>SNS 브랜드 콘텐츠 기획·운영</h3>
-        <p>타겟 분석 기반 전략 수정으로 인게이지먼트 2.5배, 이벤트 KPI 273% 달성</p>
+      <div class="strength">
+        <div class="num">02</div>
+        <div><h3>SNS 브랜드 콘텐츠 기획·운영</h3>
+        <p>타겟 분석 기반 전략 수정으로 인게이지먼트 2.5배, 이벤트 KPI 273% 달성</p></div>
       </div>
-      <div class="strength reveal">
-        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-        <h3>현장 기반 문제해결력</h3>
-        <p>시행착오 원인을 구조적으로 분석해 전략 전환(해외구매대행 → 로켓그로스 → 농수산물 피벗)</p>
+      <div class="strength">
+        <div class="num">03</div>
+        <div><h3>현장 기반 문제해결력</h3>
+        <p>시행착오 원인을 구조적으로 분석해 전략 전환(해외구매대행 → 로켓그로스 → 농수산물 피벗)</p></div>
       </div>
     </div>
   </section>
