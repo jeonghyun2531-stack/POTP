@@ -107,6 +107,28 @@
     color:var(--red);
   }
 
+  /* ============ ROUTING (cover ⇄ content pages) ============ */
+  .hero{display:block;}
+  #shell{display:none;}
+  :root[data-route]:not([data-route="cover"]) .hero{display:none;}
+  :root[data-route]:not([data-route="cover"]) #shell{display:block;}
+
+  #shell section{display:none;}
+  #shell section.active{display:block; animation: page-in .5s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes page-in{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    #shell section.active{animation:none;}
+  }
+
+  .back-link{
+    font-family:var(--mono); font-size:.7rem; letter-spacing:.05em;
+    padding:12px 16px 12px 0; text-decoration:none; color:var(--ink-faint);
+    display:flex; align-items:center; gap:6px; border-right:1px solid var(--line); margin-right:6px;
+    flex:none;
+  }
+  .back-link:hover{color:var(--red);}
+  .back-link svg{width:12px; height:12px;}
+
   /* ============ HERO — BENTO GRID ============ */
   .hero{
     background:var(--void);
@@ -257,6 +279,43 @@
   .tile--g .g-role{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; opacity:.65; margin-top:14px;}
   .tile--g .g-bio{font-size:1.05rem; font-weight:600; margin-top:6px;}
 
+  /* ============ ISO 3D ICON ============ */
+  .iso-wrap{width:48px; height:48px; perspective:260px;}
+  .iso{
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transform: rotateX(-28deg) rotateY(38deg);
+    animation: iso-float 7s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .iso{animation:none;} }
+  @keyframes iso-float{
+    0%,100%{transform: rotateX(-28deg) rotateY(38deg);}
+    50%{transform: rotateX(-28deg) rotateY(50deg) translateY(-3px);}
+  }
+  .iso-f{position:absolute; inset:0; border:1px solid rgba(0,0,0,.12);}
+  .iso-top{transform: rotateX(90deg) translateZ(24px);}
+  .iso-front{transform: translateZ(24px);}
+  .iso-side{transform: rotateY(90deg) translateZ(24px);}
+  .iso--a .iso-top{background:#C96A4B;}
+  .iso--a .iso-front{background:#96271A;}
+  .iso--a .iso-side{background:#6E1B10;}
+  .iso--a .iso-top::after{
+    content:""; position:absolute; left:50%; top:0; width:5px; height:100%; background:rgba(20,10,6,.35); transform:translateX(-50%);
+  }
+  .iso--a .iso-top::before{
+    content:""; position:absolute; top:50%; left:0; height:5px; width:100%; background:rgba(20,10,6,.35); transform:translateY(-50%);
+  }
+  .iso--d .iso-top{background:#6E93BE;}
+  .iso--d .iso-front{background:#2E4F73; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 3px, transparent 3px 10px);}
+  .iso--d .iso-side{background:#1D3350;}
+  .iso--g .iso-top{background:#4A4238;}
+  .iso--g .iso-front{background:#241F1A;}
+  .iso--g .iso-side{background:#14110D;}
+  .iso--g .iso-top::after{
+    content:""; position:absolute; left:50%; top:50%; width:16px; height:16px; border-radius:50%;
+    border:2px solid rgba(236,229,214,.55); transform:translate(-50%,-50%);
+  }
+
   /* ============ STICKY INDEX ============ */
   .index-bar{
     position:sticky; top:0; z-index:40;
@@ -366,7 +425,7 @@
   <div class="bento">
     <a class="tile tile--a" href="#about">
       <div>
-        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+        <div class="iso-wrap"><div class="iso iso--a"><div class="iso-f iso-top"></div><div class="iso-f iso-front"></div><div class="iso-f iso-side"></div></div></div>
         <div class="tile-role">Marketing Planner</div>
         <h2>마케팅 기획<br>광고 AE·캠페인</h2>
       </div>
@@ -392,7 +451,7 @@
     </a>
 
     <a class="tile tile--d" href="#experience">
-      <div class="tile-icon"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></div>
+      <div class="iso-wrap"><div class="iso iso--d"><div class="iso-f iso-top"></div><div class="iso-f iso-front"></div><div class="iso-f iso-side"></div></div></div>
       <div>
         <h3>EXPERIENCE</h3>
         <div class="tile-sub">2019 → 2026 · 경력 8년</div>
@@ -419,7 +478,7 @@
     </a>
 
     <a class="tile tile--g" href="#certificate">
-      <div class="mono-mark">AE</div>
+      <div class="iso-wrap"><div class="iso iso--g"><div class="iso-f iso-top"></div><div class="iso-f iso-front"></div><div class="iso-f iso-side"></div></div></div>
       <div>
         <div class="g-role">Skills & Certificate</div>
         <p class="g-bio">경력 8년 · 자격증 2건</p>
@@ -429,8 +488,10 @@
   </div>
 </header>
 
+<div id="shell">
 <nav class="index-bar">
   <div class="index-inner">
+    <a class="back-link" href="#"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M15 5 8 12l7 7"/></svg>COVER</a>
     <a class="index-link" href="#about" data-idx><b>01</b>About</a>
     <a class="index-link" href="#experience" data-idx><b>02</b>Experience</a>
     <a class="index-link" href="#projects" data-idx><b>03</b>Projects</a>
@@ -652,6 +713,7 @@
   <span>Contact — <a href="mailto:jeonghyun2531@gmail.com">jeonghyun2531@gmail.com</a></span>
   <span>완성 목표 2026.08</span>
 </footer>
+</div><!-- /#shell -->
 
 <script>
   // reveal on scroll
@@ -667,23 +729,44 @@
     els.forEach(function(el){ el.classList.add('in'); });
   }
 
-  // sticky index active state
-  var links = document.querySelectorAll('.index-link');
-  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-  if('IntersectionObserver' in window && sections.length){
-    var navIo = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var id = entry.target.id;
-        var link = document.querySelector('.index-link[href="#'+id+'"]');
-        if(!link) return;
-        if(entry.isIntersecting){
-          links.forEach(function(l){ l.classList.remove('active'); });
-          link.classList.add('active');
-        }
+  // page router: cover (hero) <-> content pages, driven by location.hash
+  var ROUTES = ['about','experience','projects','skills','certificate'];
+  var INNER_ANCHORS = {p1:'projects', p2:'projects', p3:'projects', p4:'projects', p5:'projects'};
+  var navLinks = document.querySelectorAll('.index-link');
+
+  function route(){
+    var hash = location.hash.replace('#','');
+    var innerParent = INNER_ANCHORS[hash];
+    var target = innerParent || (ROUTES.indexOf(hash) > -1 ? hash : 'cover');
+
+    document.documentElement.setAttribute('data-route', target);
+
+    if(target === 'cover'){ return; }
+
+    var allSections = document.querySelectorAll('#shell main section[id]');
+    allSections.forEach(function(s){ s.classList.remove('active'); });
+    var activeSection = document.getElementById(target);
+    if(activeSection){
+      void activeSection.offsetWidth; // restart the page-in animation on repeat visits
+      activeSection.classList.add('active');
+      // a full page transition already reads as the moment; skip the extra per-card stagger
+      activeSection.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+    navLinks.forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('href') === '#' + target);
+    });
+
+    if(innerParent){
+      requestAnimationFrame(function(){
+        var el = document.getElementById(hash);
+        if(el) el.scrollIntoView({block:'start'});
       });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    sections.forEach(function(s){ navIo.observe(s); });
+    } else {
+      window.scrollTo(0,0);
+    }
   }
+  window.addEventListener('hashchange', route);
+  route();
 
   // count-up for hero stat pills
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
